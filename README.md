@@ -1,6 +1,6 @@
 Kali HTTP Lab
 
-«A Python-based HTTP API and security utilities project built with Kali Linux and Kali NetHunter Rootless.»
+A Python-based HTTP API and security utilities project built with Kali Linux and Kali NetHunter Rootless.
 
 ---
 
@@ -20,12 +20,12 @@ Kali HTTP Lab
 
 02 | Project Structure
 
-- "server.py" — HTTP API server.
-- "client.py" — command-line API client.
-- "integrity.py" — SHA-256 checker.
-- "log_analyzer.py" — HTTP log analyzer.
-- "tests/" — automated tests.
-- "data/" — persistent application data.
+- server.py — HTTP API server.
+- client.py — command-line API client.
+- integrity.py — SHA-256 checker.
+- log_analyzer.py — HTTP log analyzer.
+- tests/ — automated tests.
+- data/ — persistent application data.
 
 ---
 
@@ -45,7 +45,7 @@ python3 server.py
 
 API address
 
-"http://127.0.0.1:8080"
+http://127.0.0.1:8080
 
 API Client
 
@@ -72,7 +72,7 @@ python3 -m unittest discover -s tests -t . -v
 
 05 | Security
 
-The server binds to "127.0.0.1" and is intended for local educational testing.
+The server binds to 127.0.0.1 and is intended for local educational testing.
 
 It is not designed for production use and does not implement authentication or encryption.
 
@@ -80,4 +80,4 @@ It is not designed for production use and does not implement authentication or e
 
 06 | License
 
-This project is licensed under the MIT License. See the "LICENSE" file for details.
+This project is licensed under the MIT License. See the LICENSE file for details.
