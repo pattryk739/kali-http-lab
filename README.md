@@ -68,4 +68,4 @@ It is not designed for production use and does not implement authentication or e
 
 ## License
 
-No license has been assigned yet.
+This project is licensed under the MIT License. See the LICENSE file for details.
