@@ -1,90 +1,71 @@
-Kali HTTP Lab
+# Kali HTTP Lab
 
-A local HTTP server laboratory built with Python and Kali Linux. Demonstrates HTTP methods, JSON data handling and API testing with curl.
+A Python-based HTTP API and security utilities project built with Kali Linux and Kali NetHunter Rootless.
 
-About the Project
+## Features
 
-This project was created for educational purposes to explore HTTP communication between a client and a server.
+- HTTP API with GET, POST and DELETE.
+- Health-check endpoint.
+- JSON validation and request size limits.
+- Persistent JSON data storage.
+- Command-line API client.
+- SHA-256 file integrity checker.
+- HTTP request logging.
+- Log analyzer with JSON reports.
+- Automated unit tests.
 
-It demonstrates how a simple HTTP server can receive requests, process JSON data and return responses.
+## Project Structure
 
-The server runs locally and is accessible only through "127.0.0.1".
+- server.py - HTTP API server.
+- client.py - command-line API client.
+- integrity.py - SHA-256 checker.
+- log_analyzer.py - HTTP log analyzer.
+- tests/ - automated tests.
+- data/ - persistent application data.
 
-Features
-
-- Local HTTP server built with Python.
-- HTTP GET – retrieve stored data.
-- HTTP POST – update stored JSON data.
-- HTTP DELETE – restore original data.
-- JSON request and response handling.
-- API testing using curl.
-
-Technologies Used
-
-- Kali Linux
-- Python 3
-- HTTP
-- JSON
-- curl
-
-Requirements
+## Requirements
 
 - Python 3
-- curl
+- Kali Linux or another Linux distribution.
+- No external Python packages required.
 
-Installation
-
-Clone the repository:
-
-git clone https://github.com/YOUR-USERNAME/kali-http-lab.git
-
-Enter the project directory:
-
-cd kali-http-lab
-
-Usage
+## Usage
 
 Start the server:
 
-python3 server.py
+    python3 server.py
 
-The server will be available at:
+API address:
 
-http://127.0.0.1:8080
+    http://127.0.0.1:8080
 
-GET – Retrieve Data
+### API Client
 
-curl http://127.0.0.1:8080
+    python3 client.py health
+    python3 client.py get
+    python3 client.py set --status modified --value 999
+    python3 client.py reset
 
-POST – Update Data
+### SHA-256
 
-curl -X POST http://127.0.0.1:8080 \
--H "Content-Type: application/json" \
--d '{"status":"modified","value":999}'
+    python3 integrity.py hash README.md
+    python3 integrity.py check README.md YOUR_SHA256_HASH
 
-DELETE – Restore Original Data
+### Log Analysis
 
-curl -X DELETE http://127.0.0.1:8080
+    python3 log_analyzer.py
+    python3 log_analyzer.py --json
 
-Example Response
+### Tests
 
-{
-  "status": "oryginalny",
-  "value": 100
-}
+    python3 -m unittest discover -s tests -t . -v
 
-Learning Objectives
+## Security
 
-- Understanding HTTP request and response structure.
-- Learning how REST-style API methods work.
-- Working with JSON data in Python.
-- Testing local services using command-line tools.
-- Understanding basic client-server communication.
+The server binds to 127.0.0.1 and is intended for local educational testing.
 
-Security Notice
+It is not designed for production use and does not implement authentication or encryption.
 
-This project is intended for educational purposes and local testing only. The server binds to "127.0.0.1" and is not designed for production use.
+## License
 
-Author
-
-Created as a personal learning project focused on Python, Linux, networking and cybersecurity.
+No license has been assigned yet.
